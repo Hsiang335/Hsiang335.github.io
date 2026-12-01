@@ -1,251 +1,821 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>個人介紹 - 勝翔 (Seant Shing)</title>
-
-<style>
-/* --- 基礎設定 --- */
-body {
-    margin: 0;
-    font-family: "Microsoft JhengHei", Arial, sans-serif;
-    background: #0e1117;
-    color: white;
-    display: flex;
-    flex-direction: column;
-}
-
-/* --- 導覽列 --- */
-.sidebar {
-    width: 100%;
-    background: #111827;
-    padding: 15px;
-    box-sizing: border-box;
-    border-bottom: 1px solid #1f2937;
-}
-
-.nav-links {
-    display: flex; 
-    justify-content: center;
-    flex-wrap: wrap; 
-    gap: 8px;
-}
-
-.sidebar a {
-    color: white;
-    padding: 8px 12px;
-    text-decoration: none;
-    border-radius: 6px;
-    background: #1f2937;
-    font-size: 14px;
-}
-
-/* --- 主內容 --- */
-.content {
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-.header-flex {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.profile {
-    width: 150px;
-    border-radius: 50%;
-    border: 3px solid #58a6ff;
-    margin-bottom: 15px;
-}
-
-/* --- 元件樣式 --- */
-hr { border: 0; border-top: 1px solid #333; margin: 30px 0; }
-.card { 
-    background: #161b22; 
-    padding: 20px; 
-    border-radius: 10px; 
-    margin-top: 15px; 
-    border: 1px solid #30363d; 
-    line-height: 1.7;
-}
-.tag { 
-    display: inline-block; 
-    background: #238636; 
-    color: white;
-    padding: 4px 10px; 
-    margin: 2px; 
-    border-radius: 4px; 
-    font-size: 12px; 
-}
-
-/* 連結按鈕樣式 */
-.btn-link {
-    display: inline-block;
-    padding: 8px 16px;
-    margin-top: 15px;
-    margin-right: 10px;
-    background-color: #1f2937;
-    color: #58a6ff;
-    border: 1px solid #30363d;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.3s;
-}
-.btn-link:hover {
-    background-color: #30363d;
-    border-color: #8b949e;
-}
-
-.sidebar a.active {
-    background-color: #1f2937;
-    color: #58a6ff;
-    font-weight: bold;
-}
-
-.highlight { color: #58a6ff; font-weight: bold; }
-.exp-title { color: #58a6ff; font-size: 1.2rem; margin-bottom: 5px; display: block; }
-.exp-meta { color: #8b949e; font-size: 0.9rem; margin-bottom: 10px; display: block; }
-
-/* 專題圖片樣式 */
-.project-image-container {
-    text-align: center;
-    margin-top: 20px;
-}
-
-.project-image {
-    max-width: 500px; 
-    width: 100%;       
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    border: 2px solid #30363d;
-}
-
-/* --- 桌機版佈局 --- */
-@media (min-width: 768px) {
-    body { flex-direction: row; }
-    .sidebar { width: 220px; height: 100vh; position: fixed; padding: 40px 20px; border-right: 1px solid #1f2937; }
-    .nav-links { display: block; }
-    .sidebar a { display: block; margin: 10px 0; background: transparent; font-size: 16px; }
-    .content { margin-left: 240px; padding: 40px; max-width: 1000px; }
-    .header-flex { flex-direction: row; text-align: left; }
-    .profile { width: 180px; margin-right: 30px; margin-bottom: 0; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陳勝翔 CHEN SHENG HSIANG｜20 年跨域工程師・面試官專屬自我推薦簡報</title>
+  <meta name="description" content="陳勝翔（CHEN SHENG HSIANG）個人自我推薦簡報：20 年跨領域工程實務，結合機電設備、FAB 產線、嵌入式韌體、13+ 年 C# 軟體架構與團隊領導，以及 Python/SQL/地端 AI 智慧製造應用。" />
+  <meta property="og:title" content="陳勝翔｜20 年跨域工程師・自我推薦簡報" />
+  <meta property="og:description" content="機電設備 × 嵌入式韌體 × 13+ 年 C# 軟體架構與團隊領導 × 數據與地端 AI" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
+  <!-- Top Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
 
-<div class="sidebar">
-    <div class="nav-links">
-        <a href="index.html" class="active">個人介紹</a>
-        <a href="experience.html">經歷</a>
-        <a href="skills.html">技能</a>
-        <a href="education.html">學歷</a>
+  <!-- Header Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#slide-1" class="brand" aria-label="回到封面">
+        <span class="brand-mark">CSH</span>
+        <span class="brand-text">
+          <strong>陳勝翔</strong>
+          <small>自我推薦簡報・約 7 分鐘</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="簡報章節導覽">
+        <a href="#slide-2" data-slide-link="1">核心優勢</a>
+        <a href="#slide-3" data-slide-link="2">職涯路線</a>
+        <a href="#slide-4" data-slide-link="3">機電與韌體</a>
+        <a href="#slide-5" data-slide-link="4">C# 實績</a>
+        <a href="#slide-6" data-slide-link="5">團隊與 CI/CD</a>
+        <a href="#slide-7" data-slide-link="6">技能矩陣</a>
+        <a href="#slide-8" data-slide-link="7">AI 與智慧製造</a>
+        <a href="#slide-9" data-slide-link="8">聯絡方式</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="slide-counter" id="slideCounter" aria-live="polite">01 / 09</span>
+        <button type="button" class="btn-icon-text" id="presentToggle" title="切換投影片簡報模式 (支援方向鍵換頁)" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span class="btn-label">簡報模式</span>
+        </button>
+        <button type="button" class="btn-icon-only" id="printBtn" title="列印或另存 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </button>
+        <button type="button" class="btn-icon-only mobile-menu-btn" id="mobileMenuBtn" aria-label="開啟章節目錄" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
-</div>
+  </header>
 
-<div class="content">
-    <div class="header-flex">
-        <img src="assets/p1.jpg" class="profile" alt="勝翔">
-        <div>
-            <h1 style="margin:0;">勝翔 (CHENG SHIANG)</h1>
-            <p style="font-size: 1.2rem; color: #8b949e;">資料工程師 | AI 數據分析 | Unity遊戲開發主任</p>
-            <p>現居台中市<a href="https://chengshiang335-web.github.io/" target="_blank">技術技能樹</a></p>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="行動版章節目錄" hidden>
+    <div class="drawer-header">
+      <span>簡報章節目錄（共 9 頁）</span>
+      <button type="button" class="btn-icon-only" id="closeDrawerBtn" aria-label="關閉目錄">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <ol class="drawer-list">
+      <li><a href="#slide-1" data-drawer-slide="0"><span>01</span>封面與核心定位</a></li>
+      <li><a href="#slide-2" data-drawer-slide="1"><span>02</span>為什麼選擇我？跨域優勢</a></li>
+      <li><a href="#slide-3" data-drawer-slide="2"><span>03</span>20 年職涯進化路線圖</a></li>
+      <li><a href="#slide-4" data-drawer-slide="3"><span>04</span>機電、FAB 與韌體實戰</a></li>
+      <li><a href="#slide-5" data-drawer-slide="4"><span>05</span>13+ 年 C# 軟體專案實績</a></li>
+      <li><a href="#slide-6" data-drawer-slide="5"><span>06</span>團隊領導與 CI/CD 工程化</a></li>
+      <li><a href="#slide-7" data-drawer-slide="6"><span>07</span>全方位技術技能矩陣</a></li>
+      <li><a href="#slide-8" data-drawer-slide="7"><span>08</span>數據、地端 AI 與智慧製造</a></li>
+      <li><a href="#slide-9" data-drawer-slide="8"><span>09</span>學歷、意向與聯絡方式</a></li>
+    </ol>
+  </aside>
+
+  <!-- Side Dot Navigation (Desktop) -->
+  <aside class="side-dots" aria-label="章節快速跳轉">
+    <button type="button" class="dot active" data-dot="0" aria-label="第 1 頁：封面"><span class="dot-tooltip">01 封面定位</span></button>
+    <button type="button" class="dot" data-dot="1" aria-label="第 2 頁：核心優勢"><span class="dot-tooltip">02 核心優勢</span></button>
+    <button type="button" class="dot" data-dot="2" aria-label="第 3 頁：職涯路線"><span class="dot-tooltip">03 職涯路線</span></button>
+    <button type="button" class="dot" data-dot="3" aria-label="第 4 頁：機電與韌體"><span class="dot-tooltip">04 機電與韌體</span></button>
+    <button type="button" class="dot" data-dot="4" aria-label="第 5 頁：C# 實績"><span class="dot-tooltip">05 C# 實績</span></button>
+    <button type="button" class="dot" data-dot="5" aria-label="第 6 頁：團隊管理"><span class="dot-tooltip">06 團隊與 CI/CD</span></button>
+    <button type="button" class="dot" data-dot="6" aria-label="第 7 頁：技能矩陣"><span class="dot-tooltip">07 技能矩陣</span></button>
+    <button type="button" class="dot" data-dot="7" aria-label="第 8 頁：AI 與智慧製造"><span class="dot-tooltip">08 AI 與智慧製造</span></button>
+    <button type="button" class="dot" data-dot="8" aria-label="第 9 頁：聯絡方式"><span class="dot-tooltip">09 聯絡方式</span></button>
+  </aside>
+
+  <!-- Main Presentation Container -->
+  <main class="presentation" id="presentation">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide slide-hero active-slide" id="slide-1" data-slide="0">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-row">
+              <span class="status-pill"><span class="status-dot"></span>錄取後隨時可到職・台中市／可遠端</span>
+              <span class="read-time">簡報閱讀約 5–8 分鐘</span>
+            </div>
+            <h1 class="hero-title">
+              陳勝翔
+              <span class="hero-en">CHEN SHENG HSIANG</span>
+            </h1>
+            <p class="hero-subtitle">
+              從 <strong>工業配線與 FAB 無塵室</strong> 出發，歷經 <strong>嵌入式韌體</strong> 與 <strong>13+ 年 C# 軟體架構管理</strong>，致力成為串聯「軟體、韌體與製造設備」的跨域工程師。
+            </p>
+            <div class="target-roles" aria-label="目標職務方向">
+              <span class="role-chip">C# 設備軟體工程師</span>
+              <span class="role-chip">PC-Based Control</span>
+              <span class="role-chip">機電與軟韌體整合</span>
+              <span class="role-chip">MES / CIM / IIoT</span>
+              <span class="role-chip">智慧製造與 AI 應用</span>
+            </div>
+            <div class="hero-cta">
+              <a href="#slide-2" class="btn-primary" data-jump="1">
+                開始閱讀簡報
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+              </a>
+              <button type="button" class="btn-secondary" id="heroPresentBtn">
+                以投影片模式播放
+              </button>
+              <a href="#slide-9" class="btn-ghost" data-jump="8">聯絡與作品集</a>
+            </div>
+          </div>
+
+          <div class="hero-metrics" aria-label="職涯關鍵指標">
+            <div class="metric-card accent-blue">
+              <div class="metric-value">20<span class="metric-unit">年</span></div>
+              <div class="metric-label">跨領域工程實務</div>
+              <p class="metric-desc">貫通工業配線、光電無塵室、電子韌體到純軟體系統開發</p>
+            </div>
+            <div class="metric-card accent-indigo">
+              <div class="metric-value">13+<span class="metric-unit">年</span></div>
+              <div class="metric-label">C# 架構與跨平台開發</div>
+              <p class="metric-desc">OOP、MVC、多執行緒、模組化框架與長期穩定維運實績</p>
+            </div>
+            <div class="metric-card accent-teal">
+              <div class="metric-value">5+<span class="metric-unit">年</span></div>
+              <div class="metric-label">技術團隊領導與 CI/CD</div>
+              <p class="metric-desc">組長晉升主任，帶領開發團隊、主導 Code Review 與 Jenkins 自動化</p>
+            </div>
+            <div class="metric-card accent-amber">
+              <div class="metric-value">400+<span class="metric-unit">小時</span></div>
+              <div class="metric-label">數據、雲端與地端 AI</div>
+              <p class="metric-desc">Python、SQL、Power BI、Azure 與 Ollama/RAG/MCP 地端部署</p>
+            </div>
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <hr>
-
-    <h2>關於我</h2>
-    <p>您好，我是勝翔，目前定居台中，具備電機工程背景，職涯歷經設備工程、韌體開發至軟體工程師，累積約20年跨領域實務經驗，涵蓋嵌入式系統、遊戲開發與Unity應用開發等領域。
-
-過去曾負責團隊管理與專案開發，具備從系統架構設計到產品落地的完整開發經驗，並長期參與跨部門協作與技術整合工作。
-
-因公司組織調整而離職後，於2026年初開始系統性進修後端開發與資料工程相關技術，積極投入AI與數據分析領域轉型，期望往數據工程師與資料分析師方向發展，結合過往軟體開發經驗，延伸資料驅動應用的價值</p>
-
-    <hr>
-
-    <h2>工作經歷</h2>
-    <div class="card">
-        <span class="exp-title">凌發科技 ｜ Unity 主任 / 組長</span>
-        <span class="exp-meta">2020/05 ~ 2025/07</span>
-        <p>主導 Unity3D 遊戲平台開發，導入 Addressable Bundle 技術架構，負責元宇宙與直播系統開發。</p>
-    </div>
-
-    <div class="card">
-        <span class="exp-title">網銀國際 ｜ 資深組長 / 軟體工程師</span>
-        <span class="exp-meta">2012/04 ~ 2020/04</span>
-        <p>擔任《永世2014、世界大亨》Client 端主程，負責雙平台發佈、框架維護與效能優化，曾獲技術研發久任獎金。</p>
-    </div>
-
-    <hr>
-
-    <div class="card" style="border-left: 5px solid #238636;">
-        <h3 style="margin-top:0;">目前動態</h3>
-        <p>於職訓局進修4個月 <span class="highlight">【Python人工智慧與數據分析班】</span>，2026/04/23 結業。掌握技術包含 Python 爬蟲、SQL Server ETL、SSAS/SSRS 及 Power BI 資料分析。</p>
-        <a href="https://docs.google.com/presentation/d/1OiA0Z-Uvltr_wH0KO7GO_jBWVU2DYPwfVBk3Xd34cnE/edit?usp=sharing" target="_blank" class="btn-link">查看專案簡報 (PPT)</a>
-    </div>
-
-    <hr>
-
-    <h2>利用空閒之餘開發專案 (做中學成果)</h2>
-    
-
-    <div class="card">
-        <h3>1. FastAPI 後端分層架構與驗證系統 (FastAPITest)</h3>
-        <p>為了掌握現代後端架構與測試思維，我建立了一個 FastAPI 後端開發與練習專案：</p>
-        <ul>
-            <li><b>架構分層設計：</b>實作 <span class="highlight">Router ➔ Service ➔ Repository ➔ Database</span> 分層，降低耦合度，提升系統可維護性。</li>
-            <li><b>安全驗證機制：</b>使用 <span class="highlight">JWT (JSON Web Token)</span> 進行登入認證，並透過 <span class="highlight">bcrypt</span> 雜湊演算法保護使用者密碼。</li>
-            <li><b>測試與環境配置：</b>使用 <span class="highlight">pytest</span> 撰寫單元測試，並運用相依性注入 (DI) 抽換為 <span class="highlight">FakeRepository</span>，實現輕量且獨立的測試環境。</li>
-            <li><b>資料庫與容器化：</b>以 <span class="highlight">SQLAlchemy ORM</span> 進行資料存取，支援文件 CRUD（新增、查詢、部分更新、刪除）操作，並使用 <span class="highlight">Docker-Compose</span> 整合 PostgreSQL 資料庫服務。</li>
-        </ul>
-        <div>
-            <span class="tag" style="background-color: #009688;">FastAPI</span>
-            <span class="tag" style="background-color: #3f51b5;">SQLAlchemy</span>
-            <span class="tag" style="background-color: #9c27b0;">JWT 驗證</span>
-            <span class="tag" style="background-color: #336791;">PostgreSQL</span>
-            <span class="tag" style="background-color: #2496ed;">Docker</span>
-            <span class="tag" style="background-color: #0c9b16;">pytest</span>
+    <!-- ==================== SLIDE 2: WHY ME ==================== -->
+    <section class="slide" id="slide-2" data-slide="1">
+      <div class="container">
+        <div class="slide-header">
+          <span class="slide-kicker">02 / EXECUTIVE SUMMARY</span>
+          <h2>為什麼選擇我？能貫通「硬體現場」與「軟體架構」的橋樑</h2>
+          <p class="slide-lead">
+            面對自動化設備與製造系統問題時，我能同時從 <strong>程式邏輯／Log 追蹤</strong> 與 <strong>電氣／感測器／訊號量測</strong> 雙軌切入，大幅縮短跨部門溝通與異常排除成本。
+          </p>
         </div>
-        <div style="margin-top: 15px;">
-            <a href="https://github.com/Hsiang335/FastAPITest.git" target="_blank" class="btn-link">查看 GitHub 專案</a>
-            <a href="https://youtu.be/K3fE7Kp4ziY" target="_blank" class="btn-link">在 YouTube 觀看影片</a>
+
+        <div class="bridge-layout">
+          <!-- 4-Layer Architecture Stack -->
+          <div class="stack-panel">
+            <div class="panel-label">四層全棧跨域能力架構</div>
+            <div class="stack-layers">
+              <div class="stack-layer layer-4">
+                <div class="layer-badge">L4 軟體與智慧製造</div>
+                <div class="layer-body">
+                  <strong>13+ 年 C# 架構 × 數據與地端 AI</strong>
+                  <span>C# OOP / 多執行緒 / MVC、Jenkins CI/CD、Python / SQL / Power BI、地端 LLM &amp; AI Agent</span>
+                </div>
+              </div>
+              <div class="stack-layer layer-3">
+                <div class="layer-badge">L3 嵌入式韌體層</div>
+                <div class="layer-body">
+                  <strong>ARM SoC × RTOS 即時系統控制</strong>
+                  <span>Embedded C、8051 MCU、μC/OS-II RTOS、2.4GHz RF、I2C / SPI / RS232 訊號驗證</span>
+                </div>
+              </div>
+              <div class="stack-layer layer-2">
+                <div class="layer-badge">L2 產線設備與硬體</div>
+                <div class="layer-body">
+                  <strong>FAB 無塵室實戰 × PCB 量測除錯</strong>
+                  <span>奇美 LCD ODF 產線四班二輪異常排除、PowerPCB 佈線、SMD/DIP 焊接、示波器／邏輯分析儀</span>
+                </div>
+              </div>
+              <div class="stack-layer layer-1">
+                <div class="layer-badge">L1 工業電控基石</div>
+                <div class="layer-body">
+                  <strong>電機本科 × 丙級工業配線技術士</strong>
+                  <span>電控箱／配電盤施工、電氣圖面識讀、感測迴路點檢、三菱 PLC 基礎概念</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Core Differentiators -->
+          <div class="pillars-panel">
+            <article class="pillar-card">
+              <div class="pillar-num">01</div>
+              <div>
+                <h3>不是只懂語法的純軟體人</h3>
+                <p>親身走過工業配電盤、無塵室機台 On-Call 與示波器量測，理解機台動作、感測器迴路與硬體限制，與機構／電控工程師溝通零隔閡。</p>
+              </div>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-num">02</div>
+              <div>
+                <h3>高穩定度與長期交付紀錄</h3>
+                <p>近兩段任職分別深耕 <strong>8 年 1 個月</strong> 與 <strong>5 年 1 個月</strong>，從第一線開發一路晉升組長與主任，交付高可靠度跨平台產品並獲公司獎金與晉升肯定。</p>
+              </div>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-num">03</div>
+              <div>
+                <h3>持續進化的現代工程思維</h3>
+                <p>不侷限既有舒適圈，近年主動投入 400+ 小時補強 Python、SQL、Power BI、Azure 與地端 LLM（Ollama / RAG / MCP），將 AI 轉化為開發與維運助力。</p>
+              </div>
+            </article>
+          </div>
         </div>
-        
-        <div class="project-image-container" style="margin-top: 20px;">
-            <p style="color: #8b949e; font-size: 0.9rem; margin-bottom: 10px;">【實測成果】FastAPI 專案架構與 API 演示影片</p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: CAREER ROADMAP ==================== -->
+    <section class="slide" id="slide-3" data-slide="2">
+      <div class="container">
+        <div class="slide-header">
+          <span class="slide-kicker">03 / CAREER ROADMAP</span>
+          <h2>20 年職涯進化路線：四階段累積完整工程拼圖</h2>
+          <p class="slide-lead">點選各階段或經歷卡片，可快速檢視各時期的關鍵職責與技術沉澱。</p>
         </div>
-    </div>
 
-    <div class="card">
-        <h3>2. 美國總統動態即時監控系統 (BI + AI 整合)</h3>
-        <p>為了掌握即時趨勢消息，我建立了一個全自動化的數據處理流程：</p>
-        <ul>
-            <li>使用 <span class="highlight">Python</span> 自動爬取新聞並寫入 <span class="highlight">Azure SQL Database</span>。</li>
-            <li>進行 <span class="highlight">NLP 情感分析</span> 並透過 <span class="highlight">LINE Notify</span> 即時推播。</li>
-        </ul>
-        
-        <div class="project-image-container">
-            <p style="color: #8b949e; font-size: 0.9rem; margin-bottom: 5px;">【實測成果】LINE 群組接收與智慧手錶同步推播</p>
-            <img src="assets/line1.jpg" class="project-image" alt="成果展示">
+        <!-- Stage Filter Tabs -->
+        <div class="stage-tabs" role="tablist" aria-label="職涯階段篩選">
+          <button type="button" class="stage-tab active" data-stage="all" role="tab" aria-selected="true">全部 7 段經歷</button>
+          <button type="button" class="stage-tab" data-stage="mechatronics" role="tab" aria-selected="false">1. 機電與 FAB (1999–2007)</button>
+          <button type="button" class="stage-tab" data-stage="embedded" role="tab" aria-selected="false">2. 硬體與韌體 (2007–2012)</button>
+          <button type="button" class="stage-tab" data-stage="software" role="tab" aria-selected="false">3. C# 與管理 (2012–2025)</button>
         </div>
-    </div>
 
+        <div class="timeline-grid" id="timelineGrid">
+          <article class="timeline-card" data-stage-item="software">
+            <div class="tl-top">
+              <span class="tl-period">2020/05 – 2025/05</span>
+              <span class="tl-duration">5 年 1 個月</span>
+            </div>
+            <h3>凌發科技</h3>
+            <div class="tl-role">C# 軟體開發組長 → 主任</div>
+            <p>主導包網平台、互動直播與台新元宇宙三大核心專案交付；帶領團隊、執行 Code Review 並導入 Jenkins CI/CD 自動化建置。</p>
+            <div class="tl-tags">
+              <span>C#</span><span>Unity3D</span><span>Jenkins CI/CD</span><span>團隊管理</span>
+            </div>
+          </article>
 
-    <hr>
+          <article class="timeline-card" data-stage-item="software">
+            <div class="tl-top">
+              <span class="tl-period">2012/04 – 2020/04</span>
+              <span class="tl-duration">8 年 1 個月</span>
+            </div>
+            <h3>網銀國際</h3>
+            <div class="tl-role">C# 軟體開發組長</div>
+            <p>由韌體成功轉型純軟體深耕 8 年。開發首款手遊《永世2014》獲 3 年保密條款獎金肯定，負責框架維護、API 串接與 3–4 人團隊帶領。</p>
+            <div class="tl-tags">
+              <span>C#</span><span>Unity3D</span><span>框架維護</span><span>Code Review</span>
+            </div>
+          </article>
 
-    <h2>職涯理念</h2>
-    <blockquote style="font-style: italic; color: #8b949e; border-left: 4px solid #30363d; padding-left: 20px;">
-        「在每個階段都是特別的經歷，從上手熟悉到化繁為簡隨時充滿挑戰。我期待在數據分析領域創造下一個價值。」
-    </blockquote>
+          <article class="timeline-card" data-stage-item="embedded">
+            <div class="tl-top">
+              <span class="tl-period">2011/01 – 2012/01</span>
+              <span class="tl-duration">1 年 1 個月</span>
+            </div>
+            <h3>海德威電子</h3>
+            <div class="tl-role">SoC 研發工程師（韌體）</div>
+            <p>使用 Embedded C、ARM SoC 與 μC/OS-II RTOS 開發工業蛇管影像內視鏡，並獨立完成 2.4GHz RF Baby Monitor 專案與儀器除錯。</p>
+            <div class="tl-tags">
+              <span>Embedded C</span><span>ARM SoC</span><span>μC/OS-II</span><span>邏輯分析儀</span>
+            </div>
+          </article>
 
-</div>
+          <article class="timeline-card" data-stage-item="embedded">
+            <div class="tl-top">
+              <span class="tl-period">2008/12 – 2010/10</span>
+              <span class="tl-duration">1 年 11 個月</span>
+            </div>
+            <h3>博敦電子</h3>
+            <div class="tl-role">軟體設計工程師</div>
+            <p>以 C 語言與 ARM 主機板開發實體機台軟體，獨立完成《水滸傳》與《金山谷》主機端核心邏輯，並赴廣州協助客戶現場安裝與技術支援。</p>
+            <div class="tl-tags">
+              <span>C 語言</span><span>ARM</span><span>實體機台</span><span>現場支援</span>
+            </div>
+          </article>
 
+          <article class="timeline-card" data-stage-item="embedded">
+            <div class="tl-top">
+              <span class="tl-period">2007/06 – 2008/08</span>
+              <span class="tl-duration">1 年 3 個月</span>
+            </div>
+            <h3>鼎威研發</h3>
+            <div class="tl-role">應用工程師 / FAE</div>
+            <p>撰寫 8051 IR 無人值守壓力測試、參與 PowerPCB 雙層佈線與 UART 除錯介面規劃，執行 SMD/DIP 元件焊接與量產 QA 異常定位。</p>
+            <div class="tl-tags">
+              <span>8051 MCU</span><span>PowerPCB</span><span>SMD/DIP</span><span>量產 QA</span>
+            </div>
+          </article>
+
+          <article class="timeline-card" data-stage-item="mechatronics">
+            <div class="tl-top">
+              <span class="tl-period">2006/05 – 2007/06</span>
+              <span class="tl-duration">1 年 2 個月</span>
+            </div>
+            <h3>奇美電子（LCD 一廠）</h3>
+            <div class="tl-role">設備維修助理工程師</div>
+            <p>負責 PI 與 ODF 無塵室產線四班二輪第一線 On-Call 異常排除，深入掌握 Robot、Sensor、真空貼合、Oven 烘箱與電控感測迴路實務。</p>
+            <div class="tl-tags">
+              <span>ODF 無塵室</span><span>Robot/Sensor</span><span>PLC</span><span>第一線排除</span>
+            </div>
+          </article>
+
+          <article class="timeline-card" data-stage-item="mechatronics">
+            <div class="tl-top">
+              <span class="tl-period">1999/09 – 2000/10</span>
+              <span class="tl-duration">1 年 2 個月</span>
+            </div>
+            <h3>立禾機電</h3>
+            <div class="tl-role">工業配線員</div>
+            <p>考取丙級工業配線技術士，執行電控箱與配電盤內部配線施工、電氣圖面識讀與基礎迴路導通點檢，奠定扎實機電起點。</p>
+            <div class="tl-tags">
+              <span>丙級工業配線</span><span>電控箱配電</span><span>電氣圖面</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: MECHATRONICS & EMBEDDED ==================== -->
+    <section class="slide" id="slide-4" data-slide="3">
+      <div class="container">
+        <div class="slide-header">
+          <span class="slide-kicker">04 / HARDWARE, FAB &amp; EMBEDDED</span>
+          <h2>機電設備、無塵室現場與軟硬整合實戰</h2>
+          <p class="slide-lead">
+            真實的產線與硬體除錯歷練，讓我在撰寫控制軟體時能預判現場異常、看懂電路與時序訊號。
+          </p>
+        </div>
+
+        <!-- ODF Process Flow Banner -->
+        <div class="odf-banner">
+          <div class="odf-header">
+            <div>
+              <span class="badge-soft amber">奇美電子 LCD 一廠・無塵室實務</span>
+              <h3>TFT-LCD ODF（One Drop Filling）液晶面板製程與 PM 保養掌握</h3>
+            </div>
+            <span class="odf-meta">四班二輪 On-Call 異常排除</span>
+          </div>
+          <div class="odf-steps">
+            <div class="odf-step">
+              <span class="step-idx">01</span>
+              <h4>TFT 液晶滴注 (ODF)</h4>
+              <p>多噴嘴定量滴注；掌握滴注閥體清潔、滴量精度與 Sensor 偵測校正。</p>
+            </div>
+            <div class="odf-step">
+              <span class="step-idx">02</span>
+              <h4>CF 框膠塗佈 (Sealant)</h4>
+              <p>黃光區閉合框膠塗佈；點膠針頭／管路防堵維護、XY 軸平台定位點檢。</p>
+            </div>
+            <div class="odf-step">
+              <span class="step-idx">03</span>
+              <h4>真空貼合 &amp; UV 固化</h4>
+              <p>真空腔體精準對位貼合；O-ring 更換、真空幫浦巡檢、UV 照度計量測。</p>
+            </div>
+            <div class="odf-step">
+              <span class="step-idx">04</span>
+              <h4>OVEN 烘烤固化</h4>
+              <p>熱固化穩定面板間隙；溫度分佈均勻性量測、HEPA 濾網與門封條保養。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Embedded / Hardware Case Cards -->
+        <div class="three-col-grid">
+          <article class="detail-card">
+            <div class="card-tag">鼎威研發｜硬體測試與 PCB</div>
+            <h3>8051 自動化測試 × PCB 除錯</h3>
+            <ul class="clean-list">
+              <li><strong>8051 IR Monkey Test</strong>：撰寫 GPIO 控制碼模擬遙控器訊號，執行無人值守高頻壓力測試。</li>
+              <li><strong>PCB Layout 與焊接</strong>：參與 PowerPCB 雙層佈線與 UART 除錯介面規劃，完成高密度 SMD/DIP 手工打樣與修改。</li>
+              <li><strong>量產異常定位</strong>：以示波器與三用電錶量測電源、時脈波形，排除試產與量產不良。</li>
+            </ul>
+          </article>
+
+          <article class="detail-card">
+            <div class="card-tag">博敦電子｜實體機台主機端</div>
+            <h3>C 語言主機邏輯 × 現場交付</h3>
+            <ul class="clean-list">
+              <li><strong>《水滸傳》5 輪 15 線主機</strong>：獨立完成核心遊戲流程與邏輯實作（風靡市場指標作品）。</li>
+              <li><strong>《金山谷》循環骰局主機</strong>：獨立完成骰寶主機端程式架構與穩定度測試。</li>
+              <li><strong>跨區現場支援</strong>：親赴中國廣州協助客戶機台安裝、線束檢測與即時除錯。</li>
+            </ul>
+            <a class="inline-link" href="https://www.youtube.com/watch?v=GH9ZUoTzP84" target="_blank" rel="noopener noreferrer">
+              觀看《水滸傳》實機展示影片 ↗
+            </a>
+          </article>
+
+          <article class="detail-card">
+            <div class="card-tag">海德威電子｜ARM SoC 韌體</div>
+            <h3>RTOS 多工 × 軟硬整合量產</h3>
+            <ul class="clean-list">
+              <li><strong>工業用蛇管影像內視鏡</strong>：於 ARM SoC 與 μC/OS-II RTOS 環境下負責影像解碼與顯示控制韌體。</li>
+              <li><strong>2.4GHz RF Baby Monitor</strong>：獨立完成韌體開發、無線通訊整合與系統驗證。</li>
+              <li><strong>介面訊號驗證</strong>：熟練操作示波器與邏輯分析儀，分析 I2C / SPI / RS232 通訊異常。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: 13+ YEARS C# PORTFOLIO ==================== -->
+    <section class="slide" id="slide-5" data-slide="4">
+      <div class="container">
+        <div class="slide-header">
+          <span class="slide-kicker">05 / 13+ YEARS C# SOFTWARE PORTFOLIO</span>
+          <h2>13+ 年 C# 軟體架構深耕與指標專案實績</h2>
+          <p class="slide-lead">
+            過去雖以互動軟體與跨平台 APP 為產品載體，但核心沉澱的是 <strong>C# OOP 架構、多執行緒、狀態機、API 串接與長時高穩定度維運</strong>，完全可遷移至 PC-Based Control 與設備軟體領域。
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Lingfa -->
+          <article class="company-showcase">
+            <div class="showcase-head">
+              <div>
+                <span class="badge-soft blue">2020/05 – 2025/05・5 年 1 個月</span>
+                <h3>凌發科技｜C# 軟體開發組長 → 主任</h3>
+              </div>
+              <span class="highlight-pill">成功交付指標專案並榮升主任</span>
+            </div>
+            <div class="project-list">
+              <div class="project-item">
+                <div class="project-title">1. 包網平台專案</div>
+                <p>建立多品牌模組化共用架構，支援大量功能模組彈性擴充與高穩定跨平台維運。</p>
+              </div>
+              <div class="project-item">
+                <div class="project-title">2. 互動直播專案</div>
+                <p>整合即時串流與互動事件同步機制，完成 iOS / Android 雙平台效能調校與上架。</p>
+              </div>
+              <div class="project-item">
+                <div class="project-title">3. 台新元宇宙專案</div>
+                <p>承接公司重點 3D 指標專案，主導技術整合與進度控管，如期交付並獲拔擢晉升主任。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Wanin -->
+          <article class="company-showcase">
+            <div class="showcase-head">
+              <div>
+                <span class="badge-soft teal">2012/04 – 2020/04・8 年 1 個月</span>
+                <h3>網銀國際｜C# 軟體開發組長</h3>
+              </div>
+              <span class="highlight-pill">獲保密條款 3 年獎金肯定</span>
+            </div>
+            <div class="project-list">
+              <div class="project-item">
+                <div class="project-title">
+                  1. 《永世 2014》公司首款 Unity3D 手遊
+                  <a href="https://www.youtube.com/watch?v=DHd6GkHvoPk" target="_blank" rel="noopener noreferrer">展示影片 ↗</a>
+                </div>
+                <p>寶石消除 × 卡牌養成架構、百人推王副本與 moLo 平台整合；關鍵貢獻獲 3 年保密獎金肯定。</p>
+              </div>
+              <div class="project-item">
+                <div class="project-title">
+                  2. 《世界大亨》／《賓果行星》跨類型娛樂平台
+                  <a href="https://www.xin-stars.com/GameIntro/GAME_Details/Type-special/BingoPlanetHD" target="_blank" rel="noopener noreferrer">產品介紹 ↗</a>
+                </div>
+                <p>維護大型軟體共用框架、串接後端 API 與 10+ 主題機台／150 關卡模組，兼顧效能與可維護性。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Transferable Value Bar -->
+        <div class="transfer-bar">
+          <div class="transfer-title">如何將 13 年 C# 經驗直接轉化為製造業設備軟體價值？</div>
+          <div class="transfer-items">
+            <div><strong>高併發與狀態機邏輯</strong> → 對應機台多工流程控制與異常復歸</div>
+            <div><strong>多品牌模組化框架</strong> → 對應不同機型與客製化設備軟體複用</div>
+            <div><strong>跨部門 API 與串流整合</strong> → 對應設備通訊、HMI 介面與 MES/SQL 串接</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: LEADERSHIP & CI/CD ==================== -->
+    <section class="slide" id="slide-6" data-slide="5">
+      <div class="container">
+        <div class="slide-header">
+          <span class="slide-kicker">06 / LEADERSHIP &amp; ENGINEERING EXCELLENCE</span>
+          <h2>技術管理與工程化升級：讓團隊穩定交付</h2>
+          <p class="slide-lead">
+            除了具備獨立攻堅能力，我在網銀國際與凌發科技皆肩負組長與主任職責，透過制度化的 Code Review 與 CI/CD 流程提升整體團隊產出品質。
+          </p>
+        </div>
+
+        <div class="three-col-grid">
+          <article class="feature-card">
+            <div class="feature-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3>組長 → 主任的團隊帶領</h3>
+            <p>帶領 3–4 人開發小組，負責需求拆解、工期評估、任務分派與進度追蹤，並作為跨部門技術窗口對齊規格，確保專案如期如質交付。</p>
+            <div class="mini-tags"><span>任務排程</span><span>進度控管</span><span>跨部門協作</span></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon teal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h3>主導部門 Code Review</h3>
+            <p>定期主持技術研討與程式碼審查，建立架構與命名規範、及早發現潛在記憶體與執行緒問題，同步提升新人上手速度與系統長期可維護性。</p>
+            <div class="mini-tags"><span>架構把關</span><span>品質標準化</span><span>技術傳承</span></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon indigo">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </div>
+            <h3>導入 Jenkins CI/CD 自動化</h3>
+            <p>整合 Git 版控與 Jenkins 自動化建置管線，標準化 Android / iOS 雙平台打包、版本控管與上架流程，大幅減少人工出錯並加快迭代節奏。</p>
+            <div class="mini-tags"><span>Jenkins</span><span>Git Flow</span><span>自動化發布</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: SKILL MATRIX ==================== -->
+    <section class="slide" id="slide-7" data-slide="6">
+      <div class="container">
+        <div class="slide-header">
+          <span class="slide-kicker">07 / TECHNICAL SKILL MATRIX</span>
+          <h2>全方位技術技能樹</h2>
+          <p class="slide-lead">依職務需求快速篩選核心技術棧：以 <strong>C# 軟體架構</strong> 為軸心，向外延伸機電硬體、數據雲端與 AI 自動化能力。</p>
+        </div>
+
+        <div class="skill-filters" role="tablist" aria-label="技能領域篩選">
+          <button type="button" class="skill-filter active" data-skill-cat="all">全部五大領域</button>
+          <button type="button" class="skill-filter" data-skill-cat="csharp">C# 軟體核心</button>
+          <button type="button" class="skill-filter" data-skill-cat="mechatronics">機電與硬體韌體</button>
+          <button type="button" class="skill-filter" data-skill-cat="data">數據與雲端</button>
+          <button type="button" class="skill-filter" data-skill-cat="ai">DevOps 與地端 AI</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <div class="skill-group core-group" data-skill-item="csharp">
+            <div class="skill-group-head">
+              <h3>C# 軟體核心</h3>
+              <span class="core-badge">CORE・13+ 年</span>
+            </div>
+            <div class="skill-pills">
+              <span>C# / Visual Studio</span>
+              <span>OOP 物件導向架構</span>
+              <span>MVC 設計模式</span>
+              <span>多執行緒 (Thread)</span>
+              <span>Unity3D / UGUI</span>
+              <span>Android / iOS 跨平台</span>
+              <span>API 串接與整合</span>
+              <span>效能調校與除錯</span>
+            </div>
+          </div>
+
+          <div class="skill-group" data-skill-item="mechatronics">
+            <div class="skill-group-head">
+              <h3>機電與 FAB 設備</h3>
+              <span class="cat-badge">現場實務</span>
+            </div>
+            <div class="skill-pills">
+              <span>丙級工業配線技術士</span>
+              <span>電控箱／配電盤配線</span>
+              <span>三菱 PLC 基礎</span>
+              <span>ODF 無塵室 PM 保養</span>
+              <span>Robot / Sensor / Oven</span>
+              <span>感測與電控迴路點檢</span>
+            </div>
+          </div>
+
+          <div class="skill-group" data-skill-item="mechatronics">
+            <div class="skill-group-head">
+              <h3>嵌入式硬體與韌體</h3>
+              <span class="cat-badge">軟硬整合</span>
+            </div>
+            <div class="skill-pills">
+              <span>Embedded C</span>
+              <span>ARM SoC</span>
+              <span>8051 MCU</span>
+              <span>μC/OS-II (RTOS)</span>
+              <span>2.4GHz RF 通訊</span>
+              <span>PowerPCB Layout</span>
+              <span>DIP / SMD 焊接</span>
+              <span>示波器 / 邏輯分析儀</span>
+            </div>
+          </div>
+
+          <div class="skill-group" data-skill-item="data">
+            <div class="skill-group-head">
+              <h3>數據分析與雲端</h3>
+              <span class="cat-badge">400+ 小時實戰</span>
+            </div>
+            <div class="skill-pills">
+              <span>Python 應用與爬蟲</span>
+              <span>Microsoft SQL Server</span>
+              <span>PostgreSQL / MySQL</span>
+              <span>Power BI 視覺化</span>
+              <span>Azure Virtual Machines</span>
+              <span>Azure Functions</span>
+              <span>Azure Static Web Apps</span>
+            </div>
+          </div>
+
+          <div class="skill-group" data-skill-item="ai">
+            <div class="skill-group-head">
+              <h3>DevOps 與地端 AI</h3>
+              <span class="cat-badge">工程自動化</span>
+            </div>
+            <div class="skill-pills">
+              <span>Jenkins CI/CD</span>
+              <span>Git 版本控制</span>
+              <span>Docker 容器化</span>
+              <span>Ollama / LM Studio</span>
+              <span>OpenClaw (Hermes)</span>
+              <span>RAG 文件檢索</span>
+              <span>MCP 工具串接</span>
+              <span>ComfyUI / AI Agent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: AI & SMART MANUFACTURING ==================== -->
+    <section class="slide" id="slide-8" data-slide="7">
+      <div class="container">
+        <div class="slide-header">
+          <span class="slide-kicker">08 / DATA, LOCAL AI &amp; SMART MANUFACTURING</span>
+          <h2>近期技術升級：以數據與地端 AI 賦能智慧製造</h2>
+          <p class="slide-lead">
+            針對製造業最重視的 <strong>資料保密（On-Premises）</strong> 與 <strong>生產數位化</strong>，我已完成系統化的數據工程與地端 AI 實作部署。
+          </p>
+        </div>
+
+        <div class="vision-grid">
+          <div class="vision-left">
+            <article class="upgrade-card">
+              <div class="upgrade-badge">UPGRADE 01｜400 小時數據與雲端</div>
+              <h3>Python × SQL × Power BI × Azure</h3>
+              <p>具備 Python 應用開發與資料擷取能力，整合 MS SQL / PostgreSQL / MySQL 進行資料清洗與分析，並透過 Power BI 建立即時可視化儀表板，以及運用 Azure VM / Functions 進行雲端服務部署。</p>
+            </article>
+            <article class="upgrade-card">
+              <div class="upgrade-badge">UPGRADE 02｜地端 AI 基礎設施</div>
+              <h3>Windows / WSL2 + Docker 地端 LLM 與 Agent</h3>
+              <p>實作 Ollama、LM Studio 與 OpenClaw (Hermes) 地端大模型架設，結合 <strong>RAG 技術文件檢索</strong> 與 <strong>MCP 外部工具串接</strong>，在不外流廠區機密資料的前提下，導入 AI 輔助程式開發與異常分析工作流。</p>
+            </article>
+          </div>
+
+          <div class="vision-right">
+            <div class="impact-box">
+              <div class="impact-head">加入貴公司後，我能立即切入的 3 大價值</div>
+              <ol class="impact-list">
+                <li>
+                  <strong>PC-Based Control 與 HMI 設備軟體</strong>
+                  <p>以 13+ 年 C# 架構能力搭配機電／FAB 背景，加速機台控制軟體開發、多執行緒穩定度優化與異常快速定位。</p>
+                </li>
+                <li>
+                  <strong>IIoT 設備聯網與生產資訊數位化</strong>
+                  <p>投入設備通訊（如 MQTT）、資料蒐集、SQL 資料庫整合與 Power BI 監控看板，協助打通機台到 MES/CIM 的資訊鏈。</p>
+                </li>
+                <li>
+                  <strong>工程化流程與 AI 輔助維運</strong>
+                  <p>導入 Git / Jenkins CI/CD 標準化交付，並運用地端 LLM / RAG 建立內部 SOP 與 Log 異常診斷助手，放大團隊戰力。</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: CONTACT & APPENDIX ==================== -->
+    <section class="slide slide-final" id="slide-9" data-slide="8">
+      <div class="container">
+        <div class="slide-header">
+          <span class="slide-kicker">09 / BACKGROUND &amp; CONTACT</span>
+          <h2>學歷認證、求職意向與聯絡方式</h2>
+          <p class="slide-lead">
+            感謝您撥冗閱讀這份簡報，非常期待有機會與您進一步交流，討論如何將我的跨領域經驗轉化為貴團隊的即戰力。
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="info-cards">
+            <article class="info-box">
+              <h3>學歷與專業認證</h3>
+              <ul class="edu-list">
+                <li>
+                  <strong>正修科技大學</strong>｜電機工程系（二技畢業）<span>2002 – 2004</span>
+                </li>
+                <li>
+                  <strong>高苑技術學院</strong>｜電機工程系（二專畢業）<span>2000 – 2002</span>
+                </li>
+                <li>
+                  <strong>省立民雄農工</strong>｜電工科（高職畢業）<span>1997 – 2000</span>
+                </li>
+                <li class="cert-item">
+                  <strong>丙級工業配線技術士</strong>｜勞動部勞動力發展署<span>國家證照</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="info-box">
+              <h3>求職條件與語言</h3>
+              <div class="meta-grid">
+                <div><span>希望地點</span><strong>台中市（對遠端協作有意願）</strong></div>
+                <div><span>到職時間</span><strong>錄取後隨時可上班</strong></div>
+                <div><span>工作性質</span><strong>全職・日班</strong></div>
+                <div><span>語言能力</span><strong>中文（母語）、台語（精通）、英文（中等讀寫）</strong></div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="contact-card">
+            <div class="contact-card-head">
+              <span class="avatar-badge">勝翔</span>
+              <div>
+                <h3>陳勝翔</h3>
+                <p>CHEN SHENG HSIANG</p>
+              </div>
+            </div>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <div>
+                  <span class="c-label">電子郵件 Email</span>
+                  <a href="mailto:ken06335@gmail.com" class="c-value">ken06335@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="ken06335@gmail.com">複製</button>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <span class="c-label">聯絡電話 Phone</span>
+                  <a href="tel:0978789920" class="c-value">0978-789-920</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="0978-789-920">複製</button>
+              </div>
+            </div>
+
+            <div class="external-links">
+              <a href="https://app.notion.com/p/27e88d03cf0f80bf9390e4a02c069f57" target="_blank" rel="noopener noreferrer" class="ext-btn primary">
+                瀏覽 Notion 圖文作品集 ↗
+              </a>
+              <button type="button" class="ext-btn secondary" id="finalPrintBtn">
+                列印 / 儲存為 PDF 留存
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="site-footer">
+          <p>© <span id="yearNow">2026</span> 陳勝翔 CHEN SHENG HSIANG・面試官專屬自我推薦簡報</p>
+          <p class="kbd-hint">提示：按 <kbd>←</kbd> <kbd>→</kbd> 可快速切換章節，按 <kbd>P</kbd> 切換投影片模式</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Presentation Controls (Visible in Presentation Mode & Optional Quick Nav) -->
+  <div class="present-controls" id="presentControls" aria-label="簡報換頁控制">
+    <button type="button" id="prevSlideBtn" aria-label="上一頁">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      <span>上一頁</span>
+    </button>
+    <span class="present-status" id="presentStatus">01 / 09</span>
+    <button type="button" id="nextSlideBtn" aria-label="下一頁">
+      <span>下一頁</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+    <button type="button" id="exitPresentBtn" class="exit-btn" aria-label="結束簡報模式">結束</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
